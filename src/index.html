@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday, Wifey 💙</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+  @theme {
+    --color-royal: #1a3a8f;
+    --color-royal-mid: #2450c8;
+    --color-royal-light: #3d6bff;
+    --color-gold: #c9a84c;
+    --color-gold-light: #f0d080;
+    --color-dark: #080c1a;
+    --color-muted: #8a9ac0;
+    --color-text: #e8eaf6;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%      { transform: scale(1.25); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.15); }
+    56%      { transform: scale(1); }
+  }
+  @keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 9999px;
+    background: white;
+    opacity: 0;
+    animation: twinkle var(--dur, 3s) var(--delay, 0s) infinite ease-in-out;
+  }
+  .c-dot {
+    position: absolute;
+    top: -20px;
+    opacity: 0.8;
+    animation: fall var(--dur2, 6s) var(--delay2, 0s) infinite linear;
+  }
+  .hero-badge  { animation: fadeUp 1s 0s ease both; }
+  .hero-title  { animation: fadeUp 1s 0.2s ease both; }
+  .hero-date   { animation: fadeUp 1s 0.4s ease both; }
+  .hero-scroll { animation: fadeUp 1s 1s ease both; }
+  .scroll-line { animation: scrollPulse 2s infinite; }
+  .disc        { animation: spinDisc 8s linear infinite; }
+  .heartbeat   { animation: heartbeat 1.5s infinite; }
+
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .section-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body class="bg-dark text-text overflow-x-hidden" style="font-family: 'DM Sans', sans-serif">
+
+<!-- bg music -->
+<audio id="bgMusic" src="/src/music/Ruger-Useless.mp3" loop preload="auto"></audio>
+
+<!-- Stars -->
+<div id="stars" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+<!--Hero-->
+<div class="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(36,80,200,0.35) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.12) 0%, transparent 60%)"></div>
+  <div id="confetti" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+  <div class="hero-badge border border-gold/40 text-gold text-xs tracking-[0.3em] uppercase px-5 py-2 rounded-full mb-8">
+    💙 A Special Gift For You
+  </div>
+
+  <h1 class="hero-title font-light leading-none tracking-tight text-[clamp(3.5rem,12vw,9rem)]" style="font-family:'Cormorant Garamond',serif">
+    Happy<br>
+    <em class="italic text-gold-light">Birthday,</em><br>
+    Wifey
+  </h1>
+
+  <p class="hero-date mt-6 text-sm text-muted tracking-[0.15em] uppercase">
+    May 26 · Made with love, just for you
+  </p>
+
+  <div class="hero-scroll absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted" style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase">
+    <div class="scroll-line w-px h-12" style="background:linear-gradient(to bottom,#c9a84c,transparent)"></div>
+    Scroll
+  </div>
+</div>
+
+<!-- Divider -->
+<div class="relative z-10 flex items-center justify-center gap-6 py-2 px-8">
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+  <div class="w-2 h-2 bg-gold rotate-45"></div>
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+</div>
+
+<!-- Love letter -->
+<section class="relative z-10 max-w-3xl mx-auto px-6 py-24 section-reveal">
+  <p class="text-gold text-xs tracking-[0.35em] uppercase mb-4">A letter from my heart</p>
+  <h2 class="font-light text-[clamp(2.2rem,6vw,4rem)] leading-tight mb-10" style="font-family:'Cormorant Garamond',serif">
+    My <em class="italic text-gold-light">Love Letter</em><br>To You
+  </h2>
+  <div class="relative rounded-3xl p-10 border border-royal-light/20 overflow-hidden" style="background:rgba(26,58,143,0.12)">
+    <span class="absolute top-[-2rem] left-4 font-light leading-none select-none pointer-events-none" style="font-family:'Cormorant Garamond',serif;font-size:10rem;color:rgba(61,107,255,0.07)">"</span>
+    <div class="relative italic leading-loose space-y-4 text-blue-200" style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.5vw,1.4rem)">
+      <p>Hey Baby,</p>
+      <p>Loving you has been the most amazing experience I've gotten in years.</p>
+      <p>Being with you is not just a want anymore — it's become a necessity.</p>
+      <p>Your love has made me feel emotions I've never felt before.</p>
+      <p>You are the best thing that has come my way.</p>
+    </div>
+    <p class="mt-8 text-gold text-sm tracking-widest">— Yours always 💙</p>
+  </div>
+</section>
+
+<!-- Divider 2 -->
+<div class="relative z-10 flex items-center justify-center gap-6 py-2 px-8">
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+  <div class="w-2 h-2 bg-gold rotate-45"></div>
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+</div>
+
+<!-- Reasons -->
+<section class="relative z-10 max-w-3xl mx-auto px-6 py-24 section-reveal">
+  <p class="text-gold text-xs tracking-[0.35em] uppercase mb-4">Why I love you</p>
+  <h2 class="font-light text-[clamp(2.2rem,6vw,4rem)] leading-tight mb-10" style="font-family:'Cormorant Garamond',serif">
+    Reasons You Have<br><em class="italic text-gold-light">My Whole Heart</em>
+  </h2>
+  <div class="flex flex-col gap-4">
+    <div class="flex items-start gap-6 rounded-2xl border border-royal-light/15 p-7 transition-all duration-300 hover:border-gold/35" style="background:rgba(255,255,255,0.025)">
+      <span class="font-light text-4xl leading-none min-w-[2.5rem] text-gold/30" style="font-family:'Cormorant Garamond',serif">01</span>
+      <p class="text-blue-200 leading-relaxed pt-1">You match my vibe perfectly. You make this relationship feel alive in ways I didn't know were possible, and you give me hope for an even better future.</p>
+    </div>
+    <div class="flex items-start gap-6 rounded-2xl border border-royal-light/15 p-7 transition-all duration-300 hover:border-gold/35" style="background:rgba(255,255,255,0.025)">
+      <span class="font-light text-4xl leading-none min-w-[2.5rem] text-gold/30" style="font-family:'Cormorant Garamond',serif">02</span>
+      <p class="text-blue-200 leading-relaxed pt-1">You make me genuinely happy whenever you're around. And somehow, no matter how many times I see you, I never grow tired of your face.</p>
+    </div>
+    <div class="flex items-start gap-6 rounded-2xl border border-royal-light/15 p-7 transition-all duration-300 hover:border-gold/35" style="background:rgba(255,255,255,0.025)">
+      <span class="font-light text-4xl leading-none min-w-[2.5rem] text-gold/30" style="font-family:'Cormorant Garamond',serif">03</span>
+      <p class="text-blue-200 leading-relaxed pt-1">Being with you doesn't feel like a choice anymore — it feels like something I simply cannot live without. You've become my home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Divider 3 -->
+<div class="relative z-10 flex items-center justify-center gap-6 py-2 px-8">
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+  <div class="w-2 h-2 bg-gold rotate-45"></div>
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+</div>
+
+<!-- Timeline -->
+<section class="relative z-10 max-w-3xl mx-auto px-6 py-24 section-reveal">
+  <p class="text-gold text-xs tracking-[0.35em] uppercase mb-4">Our story</p>
+  <h2 class="font-light text-[clamp(2.2rem,6vw,4rem)] leading-tight mb-12" style="font-family:'Cormorant Garamond',serif">
+    The Moments That<br><em class="italic text-gold-light">Made Us</em>
+  </h2>
+  <div class="relative pl-8 border-l border-royal-light/30">
+    <div class="relative mb-12">
+      <div class="absolute -left-[2.35rem] top-1.5 w-3 h-3 rounded-full bg-gold" style="box-shadow:0 0 12px #c9a84c"></div>
+      <p class="text-gold text-xs tracking-[0.2em] uppercase mb-1">February 17, 2025</p>
+      <h3 class="font-light text-2xl mb-2" style="font-family:'Cormorant Garamond',serif">The Day It All Began 💙</h3>
+      <p class="text-muted leading-relaxed text-sm">The day God decided to bless me with my soulmate. I didn't know it yet, but that day changed everything. You walked into my life and quietly became my favourite part of it.</p>
+    </div>
+    <div class="relative mb-12">
+      <div class="absolute -left-[2.35rem] top-1.5 w-3 h-3 rounded-full bg-gold" style="box-shadow:0 0 12px #c9a84c"></div>
+      <p class="text-gold text-xs tracking-[0.2em] uppercase mb-1">Every Single Day Since</p>
+      <h3 class="font-light text-2xl mb-2" style="font-family:'Cormorant Garamond',serif">Falling More & More</h3>
+      <p class="text-muted leading-relaxed text-sm">Every day I spend with you adds a new chapter to a story I never want to end. You are proof that some things are too good to be a coincidence — you were meant for me.</p>
+    </div>
+    <div class="relative">
+      <div class="absolute -left-[2.35rem] top-1.5 w-3 h-3 rounded-full bg-gold" style="box-shadow:0 0 12px #c9a84c"></div>
+      <p class="text-gold text-xs tracking-[0.2em] uppercase mb-1">May 26, 2025</p>
+      <h3 class="font-light text-2xl mb-2" style="font-family:'Cormorant Garamond',serif">Your Birthday 🎂</h3>
+      <p class="text-muted leading-relaxed text-sm">The day the world got to meet the person who makes my world go round. Happy birthday, Wifey. You deserve every beautiful thing life has to offer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Divider 4 -->
+<div class="relative z-10 flex items-center justify-center gap-6 py-2 px-8">
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+  <div class="w-2 h-2 bg-gold rotate-45"></div>
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+</div>
+
+<!-- ══ SCRAPBOOK ══ -->
+<section class="relative z-10 max-w-3xl mx-auto px-6 py-24 section-reveal">
+  <p class="text-gold text-xs tracking-[0.35em] uppercase mb-4">Us, forever</p>
+  <h2 class="font-light text-[clamp(2.2rem,6vw,4rem)] leading-tight mb-3" style="font-family:'Cormorant Garamond',serif">
+    Our Little<br><em class="italic text-gold-light">Scrapbook</em>
+  </h2>
+  <p class="text-muted text-sm mb-8">Our favourite moments 💙</p>
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+    <!-- Video 1 — replace src with your video filename e.g. video1.mp4 -->
+    <div class="rounded-2xl overflow-hidden border border-royal-light/20 hover:border-gold/40 transition-all duration-300" style="aspect-ratio:4/5">
+      <video src="video1.mp4" controls playsinline class="w-full h-full object-cover"></video>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="rounded-2xl overflow-hidden border border-royal-light/20 hover:border-gold/40 transition-all duration-300" style="aspect-ratio:4/5">
+      <video src="video2.mp4" controls playsinline class="w-full h-full object-cover"></video>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="rounded-2xl overflow-hidden border border-royal-light/20 hover:border-gold/40 transition-all duration-300" style="aspect-ratio:4/5">
+      <video src="video3.mp4" controls playsinline class="w-full h-full object-cover"></video>
+    </div>
+
+    <!-- Photo 1 — replace src with your image filename e.g. photo1.jpg -->
+    <div class="rounded-2xl overflow-hidden border border-royal-light/20 hover:border-gold/40 transition-all duration-300" style="aspect-ratio:4/5">
+      <img src="photo1.jpg" alt="Us" class="w-full h-full object-cover"/>
+    </div>
+
+    <!-- Photo 2 -->
+    <div class="rounded-2xl overflow-hidden border border-royal-light/20 hover:border-gold/40 transition-all duration-300" style="aspect-ratio:4/5">
+      <img src="photo2.jpg" alt="Us" class="w-full h-full object-cover"/>
+    </div>
+
+    <!-- Photo 3 -->
+    <div class="rounded-2xl overflow-hidden border border-royal-light/20 hover:border-gold/40 transition-all duration-300" style="aspect-ratio:4/5">
+      <img src="photo3.jpg" alt="Us" class="w-full h-full object-cover"/>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="relative z-10 flex items-center justify-center gap-6 py-2 px-8">
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+  <div class="w-2 h-2 bg-gold rotate-45"></div>
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+</div>
+
+<!-- ══ SONG ══ -->
+<section class="relative z-10 max-w-3xl mx-auto px-6 py-24 section-reveal">
+  <p class="text-gold text-xs tracking-[0.35em] uppercase mb-4">Our song</p>
+  <h2 class="font-light text-[clamp(2.2rem,6vw,4rem)] leading-tight mb-10" style="font-family:'Cormorant Garamond',serif">
+    This One's<br><em class="italic text-gold-light">For You</em>
+  </h2>
+  <div class="flex flex-col sm:flex-row items-center gap-8 rounded-3xl p-8 border border-royal-light/20" style="background:linear-gradient(135deg,rgba(26,58,143,0.2) 0%,rgba(8,12,26,0.6) 100%)">
+    <div id="disc" class="disc w-24 h-24 rounded-full flex-shrink-0 flex items-center justify-center" style="background:conic-gradient(from 0deg,#1a3a8f,#c9a84c,#3d6bff,#f0d080,#1a3a8f);box-shadow:0 0 30px rgba(36,80,200,0.5);animation-play-state:paused">
+      <div class="w-8 h-8 rounded-full bg-dark"></div>
+    </div>
+    <div class="flex-1 text-center sm:text-left">
+      <p class="text-gold text-xs tracking-[0.3em] uppercase mb-1">Dedicated to you, Wifey</p>
+      <h3 class="font-light text-4xl mb-1" style="font-family:'Cormorant Garamond',serif">Useless</h3>
+      <p class="text-muted text-sm mb-5">Ruger · Because without you, I am.</p>
+
+      <!-- Spotify embed — replace the src track ID with the actual Useless by Ruger track ID -->
+      <iframe
+        src="/public/music/Ruger-Useless.mp3"
+        width="100%" height="80" frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        class="rounded-xl mt-2">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="relative z-10 flex items-center justify-center gap-6 py-2 px-8">
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+  <div class="w-2 h-2 bg-gold rotate-45"></div>
+  <div class="flex-1 max-w-xs h-px" style="background:linear-gradient(to right,transparent,rgba(201,168,76,0.3),transparent)"></div>
+</div>
+
+<!-- ══ CLOSING ══ -->
+<section class="relative z-10 min-h-[60vh] flex flex-col items-center justify-center text-center px-6 py-24 section-reveal">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(36,80,200,0.18) 0%,transparent 70%)"></div>
+  <div class="heartbeat text-5xl mb-6">💙</div>
+  <h2 class="font-light text-[clamp(2.5rem,8vw,5.5rem)] leading-tight mb-6" style="font-family:'Cormorant Garamond',serif">
+    Here's To You,<br><em class="italic text-gold-light">Wifey</em>
+  </h2>
+  <p class="text-muted max-w-sm leading-relaxed text-sm">
+    May this birthday be as beautiful as the joy you bring into my life every single day. I love you more than words on any screen can hold.
+  </p>
+  <p class="mt-10 italic text-gold text-xl" style="font-family:'Cormorant Garamond',serif">— The one who chose you, every single day 💙</p>
+</section>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${2+Math.random()*4}s;--delay:${Math.random()*5}s;`;
+    starsEl.appendChild(s);
+  }
+
+  // Confetti
+  const confettiEl = document.getElementById('confetti');
+  const colors = ['#c9a84c','#f0d080','#3d6bff','#2450c8','#ffffff','#a0c0ff'];
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'c-dot';
+    const size = 4 + Math.random() * 8;
+    const isSquare = Math.random() > 0.5;
+    d.style.cssText = `width:${size}px;height:${size}px;border-radius:${isSquare?'2px':'9999px'};background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;--dur2:${5+Math.random()*8}s;--delay2:${Math.random()*8}s;`;
+    confettiEl.appendChild(d);
+  }
+
+  // Background music — plays on first user interaction (browser policy)
+  const bgMusic = document.getElementById('bgMusic');
+  document.addEventListener('click', () => {
+    if (bgMusic.paused) bgMusic.play();
+  }, { once: true });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
